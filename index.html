@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech4Silvers — Free technology help for seniors in Northern California</title>
+  <meta name="description" content="Free, friendly technology help for seniors in Northern California. Learn to spot scams, sign up for emergency alerts, and stay connected — from high school volunteers who care. All workshops free.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="canonical" href="https://pranilraichura.github.io/tech4silvers/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tech4Silvers — Free technology help for seniors">
+  <meta property="og:description" content="High school volunteers helping seniors in Northern California stay safe, connected, and confident with technology. All workshops free.">
+  <meta property="og:url" content="https://pranilraichura.github.io/tech4silvers/">
+  <meta property="og:image" content="assets/favicon.svg">
+
+  <!-- Fonts: deliberate, accessible pairing. Atkinson Hyperlegible (body, low-vision
+       optimised) + Source Serif 4 (warm editorial headings). Neither is on the AI
+       blacklist. font-display: swap with system fallbacks prevents layout shift. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600;700&display=swap">
+
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/main.css">
+
+  <!-- Apply saved theme + text-size before paint to avoid a flash. -->
+  <script>
+    (function () {
+      // Mark that JS is active. Fade-in starts hidden ONLY under .js, so with
+      // scripting disabled all content stays visible (never opacity:0 forever).
+      document.documentElement.classList.add("js");
+      try {
+        var s = window.sessionStorage;
+        var theme = s.getItem("t4s-theme");
+        if (theme === "dark" || theme === "light") {
+          document.documentElement.setAttribute("data-theme", theme);
+        }
+        if (s.getItem("t4s-text-size") === "larger") {
+          document.documentElement.setAttribute("data-text-size", "larger");
+        }
+      } catch (e) { /* sessionStorage may be blocked; default styling applies */ }
+    })();
+  </script>
+
+  <!-- If JavaScript is off, keep the mobile nav links visible so the site stays
+       fully navigable without scripting. -->
+  <noscript>
+    <style>
+      @media (max-width: 60rem) {
+        .nav-toggle { display: none !important; }
+        .primary-nav { display: block !important; flex-basis: 100%; }
+        .primary-nav ul { flex-direction: column; }
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ====================================================================
+       Header
+       ==================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner" data-nav-open="false">
+      <a class="logo" href="#home" aria-label="Tech4Silvers home">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="8" fill="var(--color-accent)"></rect>
+          <circle cx="12" cy="20.5" r="2.8" fill="var(--color-bg)"></circle>
+          <path d="M12 14.6a6 6 0 0 1 6 6" fill="none" stroke="var(--color-bg)" stroke-width="2.3" stroke-linecap="round"></path>
+          <path d="M12 9.5a11 11 0 0 1 11 11" fill="none" stroke="var(--color-bg)" stroke-width="2.3" stroke-linecap="round"></path>
+        </svg>
+        <span>Tech4Silvers</span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#learn-scams">Learn About Scams</a></li>
+          <li><a href="#alerts">Emergency Alerts</a></li>
+          <li><a href="#tools">Tools &amp; Guides</a></li>
+          <li><a href="#workshops">Workshops</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="a11y-controls">
+        <div class="text-size" role="group" aria-label="Text size">
+          <span class="text-size__label">Text size</span>
+          <div class="text-size__group">
+            <button type="button" class="text-size__btn" data-text-size-set="normal" aria-pressed="true">Normal</button>
+            <button type="button" class="text-size__btn" data-text-size-set="larger" aria-pressed="false">Larger</button>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode">
+          <svg data-theme-icon="dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg data-theme-icon="light" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0-13v2m0 16v2M4 12H2m20 0h-2M5.6 5.6 4.2 4.2m15.6 1.4 1.4-1.4M5.6 18.4l-1.4 1.4m15.6-1.4 1.4 1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="theme-toggle__label" data-theme-label>Dark</span>
+        </button>
+      </div>
+
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ==================================================================
+         Hero / Home
+         ================================================================== -->
+    <section class="hero" id="home">
+      <div class="container hero__grid">
+        <div>
+          <h1>Technology help for every generation.</h1>
+          <p class="hero__lede">We are high school volunteers from Northern California who help
+            seniors stay safe, connected, and confident with the technology they already have.
+            Free workshops. Plain language. No jargon.</p>
+          <p class="hero__story">Tech4Silvers began when our neighbor Alex nearly missed a wildfire
+            evacuation because he had never set up emergency alerts on his phone. Around the same
+            time, helping a grandmother learn her smartphone showed us that older adults don't lack
+            ability — they just need patient, honest help. We built Tech4Silvers so no senior in our
+            community has to miss critical information or feel alone with technology.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#workshops">Find a Workshop</a>
+            <a class="btn btn--secondary" href="#learn-scams">Learn to Spot Scams</a>
+          </div>
+        </div>
+
+        <aside class="glance" aria-label="Tech4Silvers at a glance">
+          <h2>Tech4Silvers at a glance</h2>
+          <ul class="stats">
+            <li class="stat">
+              <span class="stat__num" data-count="1000" data-suffix="+">1,000+</span>
+              <span class="stat__label">seniors served</span>
+            </li>
+            <li class="stat">
+              <span class="stat__num" data-count="15" data-suffix="+">15+</span>
+              <span class="stat__label">student volunteers</span>
+            </li>
+            <li class="stat">
+              <span class="stat__num" data-count="10" data-suffix="+">10+</span>
+              <span class="stat__label">locations</span>
+            </li>
+            <li class="stat">
+              <span class="stat__num" data-count="50" data-suffix="+">50+</span>
+              <span class="stat__label">workshops delivered</span>
+            </li>
+          </ul>
+          <p class="glance__mission">We are high school students, not IT professionals. We are here
+            because we care — and because 1,000+ seniors have shown us that a little patient guidance
+            goes a very long way.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Quick Safety Tips
+         ================================================================== -->
+    <section class="section section--surface" id="safety-tips">
+      <div class="container">
+        <div class="section__intro fade-in">
+          <h2>Start here: six quick safety habits</h2>
+          <p>Short, practical habits that protect you every day. Tap any card to jump to the full
+            explanation further down the page.</p>
+        </div>
+
+        <div class="card-grid">
+          <a class="card card--link fade-in" href="#device-safety">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke-width="2"/></svg>
+            </span>
+            <h3>Use strong passwords</h3>
+            <p>A different password for every account. Long, with letters, numbers, and symbols.</p>
+            <span class="card__more">Read more →</span>
+          </a>
+
+          <a class="card card--link fade-in" href="#device-safety">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 8" stroke-width="2"/><path d="M20 4v4h-4" stroke-width="2"/><path d="M20 12a8 8 0 0 1-14 5.3L4 16" stroke-width="2"/><path d="M4 20v-4h4" stroke-width="2"/></svg>
+            </span>
+            <h3>Keep devices updated</h3>
+            <p>Turn on automatic updates. They quietly fix the security holes scammers look for.</p>
+            <span class="card__more">Read more →</span>
+          </a>
+
+          <a class="card card--link fade-in" href="#device-safety">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2" stroke-width="2"/><path d="M8 21h8M12 17v4" stroke-width="2"/><path d="m7 9 4 4 6-7" stroke-width="2"/></svg>
+            </span>
+            <h3>Never let strangers in</h3>
+            <p>Real tech support never cold-calls. Don't let an unexpected caller control your computer.</p>
+            <span class="card__more">Read more →</span>
+          </a>
+
+          <a class="card card--link fade-in" href="#learn-scams">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" stroke-width="2"/><path d="m3 7 9 6 9-6" stroke-width="2"/></svg>
+            </span>
+            <h3>Spot email red flags</h3>
+            <p>Unknown sender, "Dear Customer," scary urgency, and a "click here" link. Four warnings.</p>
+            <span class="card__more">Read more →</span>
+          </a>
+
+          <a class="card card--link fade-in" href="#learn-scams">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke-width="2"/></svg>
+            </span>
+            <h3>Spot phone-call red flags</h3>
+            <p>They rush you, ask for secrets, or demand gift cards. Any one of these means stop.</p>
+            <span class="card__more">Read more →</span>
+          </a>
+
+          <a class="card card--link fade-in" href="#scammed">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9" stroke-width="2"/><path d="M12 7v5l3 2" stroke-width="2"/><path d="M21 3v5h-5" stroke-width="2"/></svg>
+            </span>
+            <h3>If you were scammed</h3>
+            <p>Stop, call your bank, report it, get help. It is not your fault — and you can act now.</p>
+            <span class="card__more">Read more →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Learn About Scams (Modules 1–6)
+         ================================================================== -->
+    <section class="section section--roomy" id="learn-scams">
+      <div class="container">
+        <div class="section__intro fade-in">
+          <h2>Learn to spot scams</h2>
+          <p>Scammers are professionals. They trick smart, careful people every day. Here is exactly
+            what to watch for — in plain language, one idea at a time.</p>
+        </div>
+
+        <div class="split--aside split">
+          <div class="prose">
+            <h3 id="scam-emails">How to spot a scam email</h3>
+            <p>Most scam emails share the same four warning signs. If you see even one, slow down.</p>
+            <ul class="flags">
+              <li><span class="flag__no">1</span><span><strong>You don't know the sender.</strong> The name or address is one you don't recognize.</span></li>
+              <li><span class="flag__no">2</span><span><strong>You were not the only one.</strong> It was sent to many people at once — often shown as "undisclosed recipients" (this is called BCC, or blind copy). A real business writes to you directly.</span></li>
+              <li><span class="flag__no">3</span><span><strong>The subject is scary or urgent.</strong> It is written to make you panic and act fast.</span></li>
+              <li><span class="flag__no">4</span><span><strong>It wants you to "click here."</strong> It asks you to click a link to fix a problem.</span></li>
+            </ul>
+            <p class="card__more"><a href="#email-trainer">Try the interactive email trainer below →</a></p>
+          </div>
+
+          <figure class="note" aria-label="Example of a scam email with the warning signs labeled">
+            <figcaption class="note__term">What a scam email looks like</figcaption>
+            <p style="margin-top: var(--space-3); font-size: var(--font-sm); color: var(--color-text-muted);">
+              <strong>From:</strong> Account Security Alert<br>
+              <strong>To:</strong> undisclosed recipients <em>(warning sign 2)</em><br>
+              <strong>Subject:</strong> URGENT: Your account has been suspended <em>(warning sign 3)</em><br><br>
+              "Dear Valued Customer, we detected unusual activity. Verify within 24 hours or your
+              account will be closed. <u>Click here to verify.</u>" <em>(warning signs 1 &amp; 4)</em>
+            </p>
+          </figure>
+        </div>
+
+        <div class="prose" style="margin-top: var(--space-16);">
+          <h3>What phishing looks like</h3>
+          <p>A <span class="note__term">phishing scam</span> is a fake message that pretends to be
+            from a company you trust, hoping you'll hand over personal information. They tend to share
+            these traits:</p>
+          <ul>
+            <li><strong>Unknown sender</strong> — no name, or a name you don't recognize.</li>
+            <li><strong>No personalization</strong> — it says "Dear Customer" instead of your real name.</li>
+            <li><strong>Urgency</strong> — "Your account will be suspended in 24 hours." "Act now or lose access."</li>
+            <li><strong>Mass recipients</strong> — sent to many people by BCC, not written for you.</li>
+            <li><strong>Unusual requests</strong> — it asks for gift cards, wire transfers, or personal details.</li>
+          </ul>
+          <p>Other social-engineering warning signs: requests for personal information, unusual
+            payment methods, extreme urgency, scare tactics ("your Social Security has been
+            suspended"), a vague or hidden sender, inconsistent details, and pressure to keep the
+            contact secret.</p>
+        </div>
+
+        <div class="prose" style="margin-top: var(--space-16);">
+          <h3>How to protect yourself from spam</h3>
+          <ul>
+            <li><strong>Do not interact.</strong> Don't click links, don't reply, and don't use the
+              email's own "unsubscribe" link — that can confirm your address is active.</li>
+            <li><strong>Block the sender</strong> by hand in your email app.</li>
+            <li><strong>Use security software</strong> — anti-malware and anti-phishing tools help.</li>
+            <li><strong>Know your rights.</strong> Under the CAN-SPAM Act, commercial emails must
+              include a working "unsubscribe" option and honor it within 10 business days. Companies
+              are not allowed to use fake or deceptive sender information.</li>
+          </ul>
+        </div>
+
+        <div class="prose" style="margin-top: var(--space-16);">
+          <h3 id="phone-scams">Phone and text scams</h3>
+          <p>A phone scammer almost always does three things. If you notice any of them, hang up.</p>
+          <ol>
+            <li><strong>They rush you.</strong> "You must act right now or your account will be closed,
+              you'll be arrested, or you'll lose your Medicare."</li>
+            <li><strong>They ask for secrets.</strong> Passwords, Social Security numbers, bank account
+              details, or Medicare and Medicaid numbers.</li>
+            <li><strong>They want gift cards.</strong> "Buy Google Play or Apple gift cards and read us
+              the numbers" is <strong>always</strong> a scam. No real government agency, utility,
+              court, or tech company asks to be paid with gift cards. This is the single most reliable
+              sign of a scam.</li>
+          </ol>
+        </div>
+
+        <!-- Safety Motto card -->
+        <div class="motto fade-in" id="safety-motto" style="margin-top: var(--space-16);">
+          <h3>The safety motto: STOP, ASK, HANG UP, NEVER GIVE, THINK FAMILY</h3>
+          <dl>
+            <div>
+              <dt>S — Stop</dt>
+              <dd>Pause. Take a breath. Do not act while you feel scared or rushed.</dd>
+            </div>
+            <div>
+              <dt>A — Ask</dt>
+              <dd>Talk to a trusted family member, caregiver, or friend before doing anything.</dd>
+            </div>
+            <div>
+              <dt>H — Hang up</dt>
+              <dd>End the call. It is always okay to hang up on a suspicious caller.</dd>
+            </div>
+            <div>
+              <dt>N — Never give</dt>
+              <dd>Never give passwords, Social Security numbers, bank details, or Medicare numbers to
+                someone who called you.</dd>
+            </div>
+            <div>
+              <dt>T — Think family</dt>
+              <dd>Before sending money or giving information, ask: "Would I do this in front of my son
+                or daughter?"</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Post-scam steps -->
+        <div class="prose" id="scammed" style="margin-top: var(--space-16);">
+          <h3>I think I was scammed — what do I do?</h3>
+          <p>Take a breath. You can take action right now, in four calm steps.</p>
+          <ol class="sequence">
+            <li>
+              <p class="sequence__word">Stop</p>
+              <p>End all contact with the scammer immediately. Hang up. Stop replying to emails or
+                texts. Do not send more money, even if they pressure you.</p>
+            </li>
+            <li>
+              <p class="sequence__word">Call</p>
+              <p>Call your bank, credit card company, or the real organization — using the phone number
+                on the back of your card or on your official statement, <strong>not</strong> a number
+                the scammer gave you. Explain honestly what happened. Ask them to freeze your card or
+                account if needed.</p>
+            </li>
+            <li>
+              <p class="sequence__word">Report</p>
+              <p>File a report with the Federal Trade Commission at
+                <a href="https://reportfraud.ftc.gov" target="_blank" rel="noopener noreferrer">reportfraud.ftc.gov</a>
+                or by calling <a href="tel:1-877-382-4357">1-877-382-4357</a>. You can also tell your
+                local police department. Reports help authorities track and stop scammers.</p>
+            </li>
+            <li>
+              <p class="sequence__word">Get help</p>
+              <p>Talk to a family member, friend, or caregiver. You do not have to handle this alone.</p>
+            </li>
+          </ol>
+
+          <div class="reassure">
+            <p><strong>If this happened to you, please know: it is not your fault.</strong> Scammers do
+              this full-time. They are practiced at creating panic and urgency that makes it very hard
+              to think clearly. They target smart, careful people.</p>
+            <p>Falling for a scam does not mean you were careless. It means a criminal deliberately
+              targeted you. The most important thing now is to take action — and the people who love
+              you want to help.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Computer & Device Safety (Modules 7–8)
+         ================================================================== -->
+    <section class="section section--alt" id="device-safety">
+      <div class="container">
+        <div class="section__intro fade-in">
+          <h2>Computer &amp; device safety</h2>
+          <p>A few simple habits make your phone and computer much harder for criminals to break into.</p>
+        </div>
+
+        <div class="split">
+          <div class="prose">
+            <h3>Strong passwords</h3>
+            <ul>
+              <li>Use a <strong>different password for every account.</strong> If one is stolen, the
+                others stay safe.</li>
+              <li>Make passwords <strong>long</strong> — at least 12 characters — and mix letters,
+                numbers, and symbols.</li>
+              <li>Avoid birthdays, pet names, and common words.</li>
+              <li>It is perfectly fine to write passwords in a paper notebook kept somewhere safe.
+                Thieves online cannot hack paper.</li>
+            </ul>
+
+            <h3>Keep your software updated</h3>
+            <p>Turn on automatic updates for your phone and computer. Updates fix the security holes
+              that scammers try to exploit. You don't have to do anything — let them install on their
+              own.</p>
+
+            <h3>Remote-control scams</h3>
+            <p>Never let someone you did not contact first take control of your computer. If a caller
+              says your computer "has a virus" and offers to fix it, that is a scam.</p>
+            <div class="note">
+              <p><span class="note__term">Remember:</span> real tech support does not cold-call you,
+                and never asks to be paid with gift cards.</p>
+            </div>
+          </div>
+
+          <div class="prose">
+            <h3 id="data-breaches">Data breaches, in plain language</h3>
+            <div class="note">
+              <p><span class="note__term">What is a data breach?</span> Sometimes hackers break into a
+                company's computer systems and steal the list of email addresses and passwords stored
+                there. That list gets sold to other criminals, who use it to try to log into accounts
+                or send scam emails.</p>
+            </div>
+            <p>If your information was part of a breach:</p>
+            <ol>
+              <li><strong>Change your password right away</strong> for that website — and for any other
+                account where you used the same password.</li>
+              <li><strong>Write the new password down somewhere safe.</strong> A paper notebook is fine.</li>
+              <li><strong>Turn on two-step login</strong> if the website offers it.</li>
+            </ol>
+            <div class="note">
+              <p><span class="note__term">What is two-step login?</span> Also called two-step
+                verification, it means you need <em>both</em> your password <em>and</em> a short code
+                sent to your phone to sign in. Even if a criminal steals your password, they still
+                can't get in without the code.</p>
+            </div>
+            <p>You can check whether your email has appeared in a known breach for free. See the
+              step-by-step <a href="#data-breach-guide">Data Breach Check guide</a> in our Tools
+              section below.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Emergency Alerts (Module 10)
+         ================================================================== -->
+    <section class="section section--roomy" id="alerts">
+      <div class="container">
+        <div class="section__intro fade-in">
+          <h2>Sign up for emergency alerts</h2>
+          <p>When wildfires, floods, or other emergencies happen near you, the first warnings almost
+            always arrive by phone or email — sometimes hours before the news. Signing up takes about
+            five minutes and could be the most important five minutes you spend online this year.</p>
+        </div>
+
+        <div class="guide fade-in">
+          <h3>Sacramento County emergency alerts</h3>
+          <p class="guide__meta">Official county system ·
+            <a href="https://www.sacramento-alert.org" target="_blank" rel="noopener noreferrer">Sacramento-Alert.org</a>
+          </p>
+          <p>This is the county's official system for sending alerts about wildfires, floods,
+            evacuations, and other emergencies straight to your phone or email.</p>
+          <ol class="steps">
+            <li><span><strong>Open the website.</strong> Go to Sacramento-Alert.org in your browser.</span></li>
+            <li><span><strong>Start sign-up.</strong> Click the green "Sign Up Now" button.</span></li>
+            <li><span><strong>Fill in the form.</strong> Your first and last name, email address, a
+              User ID (a username you create), a password (twice, to confirm), your phone number, and
+              your phone type — choose "Mobile" if you have a cell phone.</span></li>
+            <li><span><strong>Create your account.</strong> Click "Create Account."</span></li>
+            <li><span><strong>Confirm by email.</strong> Check your email for a confirmation message
+              and follow the link to activate your account.</span></li>
+          </ol>
+          <div class="note">
+            <p><span class="note__term">Why this matters:</span> during the 2021 Caldor Fire and other
+              recent Northern California wildfires, residents with county alerts received evacuation
+              notices within minutes. Those who didn't often found out hours later through word of
+              mouth.</p>
+          </div>
+        </div>
+
+        <div class="guide fade-in">
+          <h3>SMUD power-outage alerts</h3>
+          <p class="guide__meta">Sacramento Municipal Utility District ·
+            <a href="https://myaccount.smud.org" target="_blank" rel="noopener noreferrer">myaccount.smud.org</a>
+          </p>
+          <p>SMUD can send you a text or email when there is a power outage near your home — planned or
+            unexpected. This is especially useful if you use medical equipment that needs electricity,
+            keep medications refrigerated, or simply want to know what's happening.</p>
+          <ol class="steps">
+            <li><span><strong>Open the website.</strong> Go to myaccount.smud.org in your browser.</span></li>
+            <li><span><strong>Click "Register."</strong></span></li>
+            <li><span><strong>Enter your SMUD account number.</strong> You'll find it on any SMUD bill,
+              usually in the top-right corner.</span></li>
+            <li><span><strong>Verify your identity.</strong> Enter the last 4 digits of your Social
+              Security Number.</span></li>
+            <li><span><strong>Fill in your details.</strong> Your first and last name, a User ID you
+              create, a password, and your email address.</span></li>
+            <li><span><strong>Submit the form.</strong> Then open your account settings and turn on
+              outage text and email notifications.</span></li>
+          </ol>
+        </div>
+
+        <div class="guide fade-in">
+          <h3>Watch Duty — the wildfire alert app</h3>
+          <p class="guide__meta">Free app for iPhone and Android</p>
+          <p>Watch Duty is a free app built specifically for real-time wildfire tracking in the
+            Western states, and it's used widely across Northern California. It often posts updates
+            faster than official websites during fast-moving fires.</p>
+          <h4>What it shows</h4>
+          <ul>
+            <li>Active fires on a live map, with location, size in acres, and containment percentage.</li>
+            <li>Evacuation warnings and orders for specific zones.</li>
+            <li>Push notifications when a new fire starts or evacuation orders change near you.</li>
+          </ul>
+          <h4>How to set it up</h4>
+          <ol class="steps">
+            <li><span><strong>Open your app store.</strong> The App Store on iPhone, or the Google Play
+              Store on Android.</span></li>
+            <li><span><strong>Search</strong> for "Watch Duty."</span></li>
+            <li><span><strong>Download and open</strong> the app — it is free.</span></li>
+            <li><span><strong>Allow notifications</strong> when asked.</span></li>
+            <li><span><strong>Set your location.</strong> Add your home address or a specific area to
+              get alerts for that place.</span></li>
+          </ol>
+          <p>
+            <a href="https://apps.apple.com/us/app/watch-duty-wildfire-maps/id1574452924" target="_blank" rel="noopener noreferrer">Watch Duty for iPhone</a>
+            ·
+            <a href="https://play.google.com/store/apps/details?id=com.watchduty.app" target="_blank" rel="noopener noreferrer">Watch Duty for Android</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Stay Connected (Modules 11–12)
+         ================================================================== -->
+    <section class="section section--surface" id="connect">
+      <div class="container">
+        <div class="section__intro fade-in">
+          <h2>Stay connected with family</h2>
+          <p>Video calls let you see the people you love, wherever they are. Here are three simple ways
+            to get started — pick whichever the rest of your family already uses.</p>
+        </div>
+
+        <div class="card-grid">
+          <div class="card">
+            <h3>FaceTime</h3>
+            <p>For iPhone-to-iPhone calls. Open the FaceTime app, tap the + button, type a family
+              member's name or number, and tap "Video." No setup is needed if you already have an
+              Apple ID.</p>
+          </div>
+          <div class="card">
+            <h3>WhatsApp</h3>
+            <p>Free video and voice calls to anyone in the world, on any phone. Both people need
+              WhatsApp installed. Open a chat, then tap the video-camera icon to call.</p>
+          </div>
+          <div class="card">
+            <h3>Zoom</h3>
+            <p>Free for calls up to 40 minutes. Download the app, tap "New Meeting" to start one, or
+              "Join" and enter the meeting ID someone shares with you.</p>
+          </div>
+        </div>
+
+        <div class="prose" style="margin-top: var(--space-12);">
+          <h3>Telehealth: seeing a doctor by video</h3>
+          <p><span class="note__term">Telehealth</span> means a doctor's appointment that happens by
+            video instead of in person. It became common after 2020, and many seniors now have
+            telehealth options through Medicare or their insurance plan.</p>
+          <ul>
+            <li>You can see a doctor by video on your phone, tablet, or computer.</li>
+            <li>Many platforms — MyChart, Teladoc, Zoom for Healthcare — just need a stable internet
+              connection and the app.</li>
+            <li>You do not need to be tech-savvy. Staff can walk you through the setup before your
+              appointment.</li>
+            <li>Always join from a secure, private place — not a public coffee shop.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Tools & Guides (interactive)
+         ================================================================== -->
+    <section class="section section--roomy" id="tools">
+      <div class="container">
+        <div class="section__intro fade-in">
+          <h2>Tools &amp; guides</h2>
+          <p>Try these out. They're here to help you practice spotting scams and to walk you through a
+            few useful steps — at your own pace.</p>
+        </div>
+
+        <!-- A. Scam Checker -->
+        <div class="tool" id="scam-checker">
+          <h3>Scam checker</h3>
+          <p class="tool__intro">Below are common warning signs of a scam. Check any that apply to the
+            call, text, or email you received. We'll tell you what to do next.</p>
+
+          <form data-scam-checker>
+            <ul class="checklist">
+              <li><label class="check"><input type="checkbox" data-sign> <span>They asked me to pay with gift cards (Google Play, Apple, Amazon, iTunes).</span></label></li>
+              <li><label class="check"><input type="checkbox" data-sign> <span>They said I would be arrested or my Social Security would be suspended if I didn't act right now.</span></label></li>
+              <li><label class="check"><input type="checkbox" data-sign> <span>They asked for my Social Security number, bank account number, or Medicare number.</span></label></li>
+              <li><label class="check"><input type="checkbox" data-sign> <span>They offered to take control of my computer remotely to "fix" a problem.</span></label></li>
+              <li><label class="check"><input type="checkbox" data-sign> <span>They told me to keep the call secret from family members.</span></label></li>
+              <li><label class="check"><input type="checkbox" data-sign> <span>The email or text used "Dear Customer" instead of my real name.</span></label></li>
+              <li><label class="check"><input type="checkbox" data-sign> <span>The email came from an address I didn't recognize (strange letters or numbers in it).</span></label></li>
+              <li><label class="check"><input type="checkbox" data-sign> <span>The email said my account would be closed or I'd be charged if I didn't click a link.</span></label></li>
+              <li><label class="check"><input type="checkbox" data-sign> <span>They asked me to call back a number that's different from the organization's official number.</span></label></li>
+              <li><label class="check"><input type="checkbox" data-sign> <span>Something about the call, text, or email felt rushed, scary, or "off."</span></label></li>
+            </ul>
+
+            <div class="result" data-result data-level="none" aria-live="polite" aria-atomic="true">
+              <p class="result__head">
+                <svg class="result__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01" stroke-linecap="round"/></svg>
+                <span data-result-title>Nothing checked yet</span>
+              </p>
+              <p data-result-text>No obvious warning signs detected. That's good news — but always
+                trust your gut. If something felt wrong or pressured, call your bank or a family member
+                before doing anything. Scammers are sophisticated; one warning sign is one too many.</p>
+            </div>
+          </form>
+        </div>
+
+        <!-- B. Email Trainer -->
+        <div class="tool" id="email-trainer">
+          <h3>Spot-the-scam email trainer</h3>
+          <p class="tool__intro">Here is a pretend scam email. Four parts of it are suspicious. Tap or
+            select each one to learn why. Everything here is fictional — it is safe to click.</p>
+
+          <div data-trainer>
+            <p class="trainer__progress">You've found
+              <span class="trainer__counter" data-counter>0</span> of 4 warning signs.</p>
+
+            <article class="email" aria-label="Example scam email">
+              <div class="email__header">
+                <div class="email__row">
+                  <span class="label">From:</span>
+                  <span>Account Security Alert &lt;<button type="button" class="hotspot" data-hotspot="sender" aria-pressed="false" aria-controls="reveal-sender">security-alert@accountservice-secure.net<span class="hotspot__found" aria-hidden="true"> ✓</span></button>&gt;</span>
+                </div>
+                <div class="email__row">
+                  <span class="label">To:</span>
+                  <span><button type="button" class="hotspot" data-hotspot="bcc" aria-pressed="false" aria-controls="reveal-bcc">Undisclosed recipients<span class="hotspot__found" aria-hidden="true"> ✓</span></button></span>
+                </div>
+                <div class="email__row">
+                  <span class="label">Date:</span>
+                  <span>Today, 8:42 AM</span>
+                </div>
+                <div class="email__subject">
+                  <button type="button" class="hotspot" data-hotspot="subject" aria-pressed="false" aria-controls="reveal-subject">URGENT: Your account has been suspended - Action Required<span class="hotspot__found" aria-hidden="true"> ✓</span></button>
+                </div>
+              </div>
+              <div class="email__body">
+                <p>Dear Valued Customer,</p>
+                <p>We have detected unusual activity on your account. Your account has been temporarily
+                  suspended to protect your security.</p>
+                <p>You must verify your information within 24 hours or your account will be permanently
+                  closed and you may face additional charges.</p>
+                <p>
+                  <button type="button" class="hotspot hotspot--link" data-hotspot="link" aria-pressed="false" aria-controls="reveal-link"><span class="hotspot__link">Click Here to Verify Your Account Now</span><span class="hotspot__found" aria-hidden="true"> ✓</span></button>
+                </p>
+                <p>If you do not act immediately, we cannot guarantee the security of your account.</p>
+                <p>Account Security Team<br>Customer Service Department</p>
+              </div>
+            </article>
+
+            <div class="reveal" data-reveal aria-live="polite">
+              <div class="reveal__item" id="reveal-sender" hidden><strong>Suspicious sender address.</strong> This email address (accountservice-secure.net) is not from a real major company. Real companies use their own official domain — like amazon.com or bankofamerica.com. "accountservice-secure.net" is a made-up address designed to look official.</div>
+              <div class="reveal__item" id="reveal-subject" hidden><strong>Panic-inducing subject line.</strong> Phrases like "URGENT" and "Action Required" in all-caps are a classic scam tactic. Scammers want you to feel panicked so you act without thinking. Legitimate companies rarely write subject lines this way.</div>
+              <div class="reveal__item" id="reveal-bcc" hidden><strong>Sent to many people at once.</strong> This email was not sent to you personally — "undisclosed recipients" means your address was in the BCC field along with many others. Legitimate companies address their emails directly to you by name.</div>
+              <div class="reveal__item" id="reveal-link" hidden><strong>A "click here" link.</strong> Never click a link in a suspicious email. If you are worried about your account, close this email, open a new browser tab, and type the official website address yourself. The link likely leads to a fake site designed to steal your login information.</div>
+            </div>
+
+            <div class="trainer__done" data-done hidden>
+              <strong>Excellent work!</strong> You found all 4 warning signs. This is a classic
+              phishing email. The right move: delete it. Do not click, reply, or call any number
+              mentioned. If you're worried about an account, go directly to the company's real website
+              by typing the address yourself.
+            </div>
+          </div>
+        </div>
+
+        <!-- C. Data Breach Guide -->
+        <div class="tool" id="data-breach-guide">
+          <h3>Data breach check — using Have I Been Pwned</h3>
+          <p class="tool__intro">Sometimes companies that store your email and password get hacked.
+            The stolen information gets sold to criminals who try to use it to log into your accounts.
+            "Have I Been Pwned?" is a free, safe tool created by a trusted security researcher that
+            tells you if your email has appeared in any known breach.</p>
+          <ol class="steps">
+            <li><span><strong>Open the website.</strong> Go to
+              <a href="https://haveibeenpwned.com" target="_blank" rel="noopener noreferrer">haveibeenpwned.com</a>
+              in your browser.</span></li>
+            <li><span><strong>Type your email address</strong> in the search box and press Enter.</span></li>
+            <li><span><strong>Read the result.</strong> If it says "Oh no — pwned!", your email was
+              found in one or more breaches. Follow the steps below. If it says "Good news — no pwnage
+              found!", your email hasn't shown up in known breaches.</span></li>
+            <li><span><strong>Stay informed.</strong> You can click "Notify me" to get an automatic
+              alert if your email appears in a future breach.</span></li>
+          </ol>
+          <h4>If your email was found in a breach</h4>
+          <ol>
+            <li>Change your password for that website right away — and anywhere else you used the same one.</li>
+            <li>Write your new password somewhere safe (paper is fine).</li>
+            <li>Turn on two-step login if the website offers it.</li>
+          </ol>
+          <div class="note">
+            <p><span class="note__term">Is this tool safe?</span> Yes. Have I Been Pwned is run by Troy
+              Hunt, a well-known security researcher. It is free and trusted. It only checks your email
+              against lists of known breaches — it never asks for your password.</p>
+          </div>
+        </div>
+
+        <!-- D. Do Not Call Guide -->
+        <div class="tool" id="do-not-call-guide">
+          <h3>Reduce unwanted calls — the Do Not Call Registry</h3>
+          <p class="tool__intro">Registering your phone number on the National Do Not Call Registry
+            reduces unwanted telemarketing calls. It is free and run by the government.</p>
+          <div class="split">
+            <div class="prose">
+              <h4>By phone</h4>
+              <ol class="steps">
+                <li><span><strong>From the phone you want to register,</strong> call
+                  <a href="tel:1-888-382-1222">1-888-382-1222</a>.</span></li>
+                <li><span><strong>Choose your language.</strong> Press 1 for English (or 2 for Spanish).</span></li>
+                <li><span><strong>Press 2</strong> to register your number.</span></li>
+                <li><span><strong>Enter your full 10-digit phone number,</strong> area code first.</span></li>
+                <li><span><strong>You're done.</strong> Your number has been submitted.</span></li>
+              </ol>
+            </div>
+            <div class="prose">
+              <h4>Online</h4>
+              <p>Visit <a href="https://donotcall.gov" target="_blank" rel="noopener noreferrer">donotcall.gov</a>
+                and follow the registration steps.</p>
+              <h4>Good to know</h4>
+              <ul>
+                <li>It may take up to 31 days before telemarketing calls decrease.</li>
+                <li>Political calls, charities, and survey calls are not covered by the registry.</li>
+                <li>If calls continue after 31 days, you can report violators at donotcall.gov.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Workshops
+         ================================================================== -->
+    <section class="section section--alt" id="workshops">
+      <div class="container">
+        <div class="section__intro fade-in">
+          <h2>Workshops</h2>
+          <p>All Tech4Silvers workshops are completely free. We come to you — to senior centers,
+            libraries, retirement communities, and faith communities across Northern California.</p>
+        </div>
+
+        <div class="workshops">
+          <article class="workshop">
+            <span class="workshop__free">Free</span>
+            <h3>Spotting Scams &amp; Staying Safe Online</h3>
+            <p class="workshop__where">Roseville Senior Activity Center</p>
+            <p class="workshop__meta">2 hours · Workshop + Q&amp;A · No device required</p>
+            <p class="workshop__topics">Scam emails · Phone scams · Safety motto · Post-scam steps</p>
+          </article>
+
+          <article class="workshop">
+            <span class="workshop__free">Free</span>
+            <h3>Video Calling &amp; Staying Connected with Family</h3>
+            <p class="workshop__where">Folsom Senior Center</p>
+            <p class="workshop__meta">90 minutes · Hands-on · Bring your smartphone or tablet</p>
+            <p class="workshop__topics">FaceTime · WhatsApp · Zoom basics</p>
+          </article>
+
+          <article class="workshop">
+            <span class="workshop__free">Free</span>
+            <h3>Telehealth &amp; Online Health Resources</h3>
+            <p class="workshop__where">El Dorado Hills Senior Center</p>
+            <p class="workshop__meta">2 hours · Workshop + Q&amp;A · No device required</p>
+            <p class="workshop__topics">What is telehealth · Medicare &amp; telehealth · Joining a video appointment</p>
+          </article>
+
+          <article class="workshop">
+            <span class="workshop__free">Free</span>
+            <h3>Emergency Alerts &amp; Phone Safety Basics</h3>
+            <p class="workshop__where">Granite Bay Community Center</p>
+            <p class="workshop__meta">90 minutes · Workshop · Bring your smartphone if you have one</p>
+            <p class="workshop__topics">Sacramento-Alert.org · SMUD outage alerts · Watch Duty · Do Not Call</p>
+          </article>
+
+          <article class="workshop">
+            <span class="workshop__free">Free</span>
+            <h3>Device Help Drop-In</h3>
+            <p class="workshop__where">Lincoln Hills Community Center</p>
+            <p class="workshop__meta">Open format · Drop-in Q&amp;A · Bring any device</p>
+            <p class="workshop__topics">Any device questions · Password help · App setup · General guidance</p>
+          </article>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn btn--primary" href="mailto:tech4silvers@gmail.com?subject=Workshop%20Request">Request a Workshop</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         About
+         ================================================================== -->
+    <section class="section section--roomy" id="about">
+      <div class="container">
+        <div class="split--aside split">
+          <div class="prose">
+            <h2>About Tech4Silvers</h2>
+            <p>Tech4Silvers is a youth-run nonprofit founded by high school students in Northern
+              California — across the El Dorado Hills, Roseville, Folsom, Granite Bay, and greater
+              Sacramento area.</p>
+            <p>The idea began with two real experiences. A neighbor named Alex nearly missed a
+              mandatory wildfire evacuation because he had never set up city emergency alerts and
+              wasn't part of any local digital group. In a region where wildfires move fast and minutes
+              matter, that gap was a genuine safety risk.</p>
+            <p>Around the same time, one of our founders spent time helping their grandmother learn to
+              use technology. What they discovered was that older adults are often completely capable —
+              intelligent, patient, and motivated. They simply lacked the initial guidance and the
+              right, judgment-free framing. Her relief and gratitude showed us how valuable patient
+              help could be.</p>
+            <p>From those two experiences came Tech4Silvers: a structured program that brings patient,
+              jargon-free technology education to older adults across Northern California.</p>
+
+            <h3>What we do</h3>
+            <ul>
+              <li><strong>Free, in-person workshops</strong> at senior centers, retirement communities,
+                and libraries. Conversational, Q&amp;A-driven, and never condescending.</li>
+              <li><strong>Scam &amp; phishing awareness</strong> — our most requested topic.</li>
+              <li><strong>Emergency alert registration help</strong> — we personally help seniors sign
+                up for county, utility, and wildfire alert systems.</li>
+              <li><strong>Device Q&amp;A</strong> — bring a phone, tablet, or laptop and get hands-on help.</li>
+              <li><strong>Printed take-home guides</strong> — simple one-page reference cards to keep
+                by the phone or on the refrigerator.</li>
+            </ul>
+          </div>
+
+          <aside class="prose">
+            <div class="note">
+              <h3 style="margin-top:0;">Our promise</h3>
+              <p>We are high school students who are passionate about technology and care about our
+                community. We are not IT professionals or corporate tech support. We are volunteers who
+                want to help seniors feel safe, confident, and connected with the technology they
+                already have — one workshop at a time.</p>
+            </div>
+            <div class="note">
+              <h3 style="margin-top:0;">Want to volunteer?</h3>
+              <p>If you're a student who wants to help, or you'd like to host a workshop at your
+                location, we'd love to hear from you.</p>
+              <p><a href="mailto:tech4silvers@gmail.com?subject=Volunteering%20with%20Tech4Silvers">Email us about volunteering</a></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Contact & Resources
+         ================================================================== -->
+    <section class="section section--surface" id="contact">
+      <div class="container">
+        <div class="section__intro fade-in">
+          <h2>Contact &amp; trusted resources</h2>
+          <p>Have a question, or want to request a workshop? Email us at
+            <a href="mailto:tech4silvers@gmail.com">tech4silvers@gmail.com</a>. Below are trusted,
+            official resources we recommend.</p>
+        </div>
+
+        <ul class="resource-list">
+          <li><a href="https://reportfraud.ftc.gov" target="_blank" rel="noopener noreferrer">
+            <strong>FTC — Report Fraud</strong>
+            <span>Report a scam to the Federal Trade Commission, or call 1-877-382-4357.</span></a></li>
+          <li><a href="https://donotcall.gov" target="_blank" rel="noopener noreferrer">
+            <strong>National Do Not Call Registry</strong>
+            <span>Reduce telemarketing calls. Register online or call 1-888-382-1222.</span></a></li>
+          <li><a href="https://haveibeenpwned.com" target="_blank" rel="noopener noreferrer">
+            <strong>Have I Been Pwned</strong>
+            <span>Free, trusted tool to check if your email was in a data breach.</span></a></li>
+          <li><a href="https://www.sacramento-alert.org" target="_blank" rel="noopener noreferrer">
+            <strong>Sacramento County Alerts</strong>
+            <span>Official emergency alerts for wildfires, floods, and evacuations.</span></a></li>
+          <li><a href="https://www.aarp.org/money/scams-fraud/" target="_blank" rel="noopener noreferrer">
+            <strong>AARP Fraud Watch Network</strong>
+            <span>Scam alerts, prevention tips, and a free helpline for older adults.</span></a></li>
+          <li><a href="https://www.ncoa.org/article/get-the-facts-on-elder-economic-security" target="_blank" rel="noopener noreferrer">
+            <strong>National Council on Aging</strong>
+            <span>Facts and guidance on economic security for older adults.</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Printable Quick Reference Card
+         ================================================================== -->
+    <section class="section section--roomy" id="quick-reference">
+      <div class="container">
+        <div class="section__intro fade-in" data-print="hide">
+          <h2>Printable quick reference card</h2>
+          <p>A one-page guide to cut out and keep by your phone. Use the button to print just this
+            card — the rest of the page won't print.</p>
+        </div>
+
+        <div class="print-cta" data-print="hide">
+          <button type="button" class="btn btn--primary" data-print-button>Print this card</button>
+        </div>
+
+        <div class="cheatsheet print-cheatsheet">
+          <div class="cheatsheet__head">
+            <h3 style="font-size: var(--font-lg); margin:0;">Tech4Silvers — Quick Safety Guide</h3>
+            <span class="cheatsheet__cut">Cut out and keep by your phone</span>
+          </div>
+
+          <div class="cheatsheet__block">
+            <h3>If you get a suspicious call or email</h3>
+            <ul>
+              <li><strong>S — Stop.</strong> Take a breath. Do not act while you feel scared or rushed.</li>
+              <li><strong>A — Ask.</strong> Talk to a trusted family member before doing anything.</li>
+              <li><strong>H — Hang up.</strong> It is always okay to hang up on a suspicious caller.</li>
+              <li><strong>N — Never give.</strong> Never give passwords, Social Security numbers, bank
+                details, or Medicare numbers to someone who called you out of the blue.</li>
+              <li><strong>T — Think family.</strong> Before sending money, ask: "Would I do this in
+                front of my son or daughter?"</li>
+            </ul>
+          </div>
+
+          <div class="cheatsheet__block">
+            <h3>4 signs an email is a scam</h3>
+            <ol>
+              <li>You don't know who sent it.</li>
+              <li>It was sent to many people (says "undisclosed recipients").</li>
+              <li>The subject line is scary or urgent.</li>
+              <li>It asks you to click a link.</li>
+            </ol>
+          </div>
+
+          <div class="cheatsheet__block">
+            <h3>If you think you were scammed</h3>
+            <ol>
+              <li><strong>Stop</strong> — end all contact. Do not send more money.</li>
+              <li><strong>Call</strong> — call your bank using the number on the back of your card.</li>
+              <li><strong>Report</strong> — FTC: reportfraud.ftc.gov or call 1-877-382-4357.</li>
+              <li><strong>Get help</strong> — tell family. This is <strong>not</strong> your fault.</li>
+            </ol>
+          </div>
+
+          <div class="cheatsheet__block">
+            <p><strong>Gift cards = scam.</strong> No real company, court, or government agency accepts
+              gift cards as payment. Ever.</p>
+          </div>
+
+          <div class="cheatsheet__numbers">
+            <p>FTC Fraud Report: 1-877-382-4357 &nbsp;·&nbsp; Do Not Call Registry: 1-888-382-1222</p>
+            <p>Tech4Silvers — tech4silvers@gmail.com</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       Footer
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>Tech4Silvers</h2>
+          <p class="footer-mission">A youth-run volunteer organization helping seniors in Northern
+            California stay safe, connected, and confident with technology. All workshops are free.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#learn-scams">Learn About Scams</a></li>
+            <li><a href="#alerts">Emergency Alerts</a></li>
+            <li><a href="#tools">Tools &amp; Guides</a></li>
+            <li><a href="#workshops">Workshops</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-resources">
+          <h3>Trusted resources</h3>
+          <ul>
+            <li><a href="https://reportfraud.ftc.gov" target="_blank" rel="noopener noreferrer">reportfraud.ftc.gov</a></li>
+            <li><a href="https://donotcall.gov" target="_blank" rel="noopener noreferrer">donotcall.gov</a></li>
+            <li><a href="https://haveibeenpwned.com" target="_blank" rel="noopener noreferrer">haveibeenpwned.com</a></li>
+            <li><a href="https://www.sacramento-alert.org" target="_blank" rel="noopener noreferrer">sacramento-alert.org</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Built by high school students who care. All workshops free.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="scripts/main.js"></script>
+</body>
+</html>

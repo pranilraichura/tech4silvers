@@ -1,0 +1,28 @@
+{
+  "name": "tech4silvers-website",
+  "version": "1.0.0",
+  "description": "Official website for Tech4Silvers — a youth-run nonprofit helping seniors in Northern California stay safe, connected, and confident with technology.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 4173",
+    "serve": "python3 -m http.server 4173",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage"
+  },
+  "keywords": [
+    "nonprofit",
+    "seniors",
+    "accessibility",
+    "scam-awareness",
+    "digital-literacy"
+  ],
+  "author": "Tech4Silvers",
+  "license": "MIT",
+  "devDependencies": {
+    "axe-core": "^4.10.2",
+    "jsdom": "^25.0.1",
+    "vitest": "^2.1.8"
+  }
+}

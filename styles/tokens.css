@@ -1,0 +1,119 @@
+/* ==========================================================================
+   Tech4Silvers — Design Tokens
+   Single source of truth for color, type, space, radius, shadow, motion.
+   Never hardcode these values in components; reference the custom properties.
+   See CLAUDE.md for the rules that govern these choices.
+   ========================================================================== */
+
+:root {
+  /* ---- Color: warm civic palette (light is the default, by design) ------- */
+  --color-bg: #faf9f6;            /* warm off-white — never pure #fff */
+  --color-surface: #f3f1ec;       /* card backgrounds */
+  --color-surface-alt: #ebebe3;   /* alternating sections */
+  --color-text: #1c1a16;          /* near-black with warmth — never #000 */
+  --color-text-muted: #5c5a55;    /* secondary text (6.5:1 on bg) */
+  --color-text-faint: #807d77;    /* tertiary / large-text only (≥3:1) */
+  --color-accent: #1a6355;        /* dark teal — CTAs, links (6.7:1 on bg) */
+  --color-accent-hover: #0f4a3d;  /* darker on hover — no glow, just darker */
+  --color-accent-soft: #e2ebe7;   /* faint teal wash for quiet emphasis */
+  --color-on-accent: #faf9f6;     /* text on a filled accent button */
+  --color-border: rgba(28, 26, 22, 0.12);  /* alpha-blended, never solid grey */
+  --color-divider: rgba(28, 26, 22, 0.08);
+  --color-focus: #1a6355;         /* focus ring matches accent */
+
+  /* Semantic states (used sparingly, never color-alone) */
+  --color-danger: #9a3412;        /* warm rust for warnings (5.7:1 on bg) */
+  --color-danger-soft: #f7ece4;
+  --color-success: #1a6355;       /* reuse accent — calm, not neon green */
+
+  /* ---- Typography -------------------------------------------------------- */
+  /* The "Larger text" control raises --type-scale; every size below tracks it. */
+  --type-scale: 1;
+
+  --font-body: "Atkinson Hyperlegible", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-head: "Source Serif 4", Georgia, "Times New Roman", "Iowan Old Style",
+    serif;
+
+  --font-xs: calc(0.875rem * var(--type-scale)); /* ~14px — small labels only */
+  --font-sm: calc(1rem * var(--type-scale));     /* ~16px — captions, meta */
+  --font-base: calc(1.125rem * var(--type-scale)); /* ~18px — PRIMARY BODY */
+  --font-md: calc(1.25rem * var(--type-scale));  /* ~20px — emphasized body */
+  --font-lg: calc(1.5rem * var(--type-scale));   /* ~24px — subheadings */
+  --font-xl: calc(1.875rem * var(--type-scale)); /* ~30px — section headings */
+  --font-2xl: calc(2.25rem * var(--type-scale)); /* ~36px — major headings */
+  --font-3xl: clamp(2.25rem, 1.6rem + 3vw, calc(2.75rem * var(--type-scale)));
+
+  --leading-tight: 1.25;   /* headings only */
+  --leading-normal: 1.6;   /* body default */
+  --leading-loose: 1.8;    /* long-form passages */
+
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ---- Spacing: 8px base grid ------------------------------------------- */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+
+  /* ---- Border radius: a hierarchy, not uniform rounding ----------------- */
+  --radius-sm: 4px;     /* inputs, small tags */
+  --radius-md: 8px;     /* cards, buttons */
+  --radius-lg: 12px;    /* larger cards, modals */
+  --radius-full: 9999px;/* pills and badges only — used sparingly */
+
+  /* ---- Shadows: tone-matched to warm surfaces, never cold black --------- */
+  --shadow-sm: 0 1px 2px rgba(28, 26, 22, 0.06);
+  --shadow-md: 0 4px 12px rgba(28, 26, 22, 0.08);
+  --shadow-lg: 0 12px 32px rgba(28, 26, 22, 0.10);
+
+  /* ---- Motion: fast and clean, not springy ----------------------------- */
+  --transition-fast: 150ms;
+  --transition-base: 200ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ---- Layout ----------------------------------------------------------- */
+  --measure: 68ch;          /* comfortable reading line length */
+  --container: 1120px;      /* max content width */
+  --container-narrow: 760px;/* prose-width sections */
+  --touch-min: 44px;        /* minimum interactive target */
+  --header-height: 4.5rem;
+}
+
+/* ---- Larger-text mode: scales every font token by ~13% ------------------ */
+:root[data-text-size="larger"] {
+  --type-scale: 1.13;
+}
+
+/* ==========================================================================
+   Dark mode — a deliberate, designed dark mode.
+   Deep warm grays, NOT black + neon. Same teal, lightened for contrast.
+   ========================================================================== */
+:root[data-theme="dark"] {
+  --color-bg: #1a1917;
+  --color-surface: #242220;
+  --color-surface-alt: #2e2b28;
+  --color-text: #cdcbc6;          /* 10.8:1 on bg */
+  --color-text-muted: #a8a59e;    /* 7.1:1 on bg */
+  --color-text-faint: #86837c;
+  --color-accent: #5fbba6;        /* lightened teal — 7.6:1 on bg */
+  --color-accent-hover: #7fccbb;  /* lighter on hover in dark mode */
+  --color-accent-soft: #21302c;
+  --color-on-accent: #14130f;     /* dark text on light-teal button */
+  --color-border: rgba(205, 203, 198, 0.14);
+  --color-divider: rgba(205, 203, 198, 0.09);
+  --color-focus: #5fbba6;
+  --color-danger: #e6a07a;        /* lightened rust for dark bg */
+  --color-danger-soft: #2e2620;
+  --color-success: #5fbba6;
+}
