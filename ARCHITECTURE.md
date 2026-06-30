@@ -58,7 +58,8 @@ or serve the site.
 │   ├── email-trainer.js    Email-trainer state machine + DOM wiring
 │   └── fade-in.js          Opacity-only scroll reveal
 ├── assets/
-│   └── favicon.svg         Custom broadcast/connection mark
+│   ├── favicon.svg         Custom broadcast/connection mark
+│   └── img/                Optimized real workshop photography (JPEG, ≤1280px)
 ├── tests/                  Vitest (jsdom) — logic, content, contrast, design, axe
 ├── .github/workflows/
 │   └── deploy.yml          CI: run tests, then deploy to GitHub Pages

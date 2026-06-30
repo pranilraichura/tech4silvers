@@ -115,6 +115,17 @@ When modifying any interactive component, always:
 5. Test at 375px mobile width (no horizontal scroll).
 6. Keep logic in a pure function separate from DOM wiring, and add/extend a test.
 
+## Photos
+
+Real workshop photography lives in `assets/img/` and is used editorially — a hero
+image, a workshops feature, and figures in the About section — never as a generic
+stock-photo grid. Every `<img>` must have descriptive `alt` text, explicit
+`width`/`height` (to prevent layout shift), and `decoding="async"`. Lazy-load
+every image (`loading="lazy"`) except the single above-the-fold hero image, which
+uses `loading="eager" fetchpriority="high"`. Optimize new photos before committing
+(JPEG, ≤1280px on the long edge, ~60–75 quality; keep each well under ~200 KB).
+The image rules are enforced by `tests/content.test.js`.
+
 ## External Links
 
 All external links use `target="_blank" rel="noopener noreferrer"`. The

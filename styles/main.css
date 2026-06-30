@@ -1228,6 +1228,52 @@ a.card:hover,
 }
 
 /* ==========================================================================
+   Photos & figures — real workshop photography, used editorially
+   ========================================================================== */
+figure {
+  margin: 0;
+}
+
+.figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.figure figcaption {
+  margin-top: var(--space-3);
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+  max-width: var(--measure);
+}
+
+.hero__side {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.hero__media {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-lg);
+  aspect-ratio: 1000 / 737;
+  object-fit: cover;
+  background-color: var(--color-surface);
+}
+
+.aside-figure {
+  margin-bottom: var(--space-6);
+}
+
+/* A small, warm credit line for the founders. */
+.founders-note {
+  margin-top: var(--space-2);
+}
+
+/* ==========================================================================
    Footer
    ========================================================================== */
 .site-footer {

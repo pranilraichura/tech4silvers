@@ -126,3 +126,42 @@ describe("accessibility structure", () => {
     expect(html).toMatch(/data-nav-toggle[^>]*aria-expanded=/);
   });
 });
+
+describe("founders and personalization", () => {
+  it("credits the founders by name", () => {
+    expect(html).toMatch(/Pranil and Naman Raichura/);
+  });
+
+  it("names the school the project came from", () => {
+    expect(html).toMatch(/Granite Bay High School/);
+  });
+
+  it("states the mission in the site's voice (seniors/older adults, not 'the elderly')", () => {
+    expect(html).toMatch(/help older adults feel/i);
+    expect(html).not.toMatch(/\bthe elderly\b/i);
+  });
+});
+
+describe("image quality and performance", () => {
+  const imgs = html.match(/<img\b[^>]*>/g) || [];
+
+  it("ships several real workshop photos", () => {
+    expect(imgs.length).toBeGreaterThanOrEqual(4);
+  });
+
+  it("every image has descriptive alt text and explicit dimensions", () => {
+    for (const img of imgs) {
+      expect(img, img).toMatch(/\salt="[^"]+"/); // non-empty alt
+      expect(img, img).toMatch(/\swidth="\d+"/);
+      expect(img, img).toMatch(/\sheight="\d+"/);
+      expect(img, img).toMatch(/\sdecoding="async"/);
+      expect(img, img).toMatch(/\sloading="(lazy|eager)"/);
+    }
+  });
+
+  it("lazy-loads everything except the single above-the-fold hero image", () => {
+    const eager = imgs.filter((i) => /loading="eager"/.test(i));
+    expect(eager.length).toBe(1);
+    expect(eager[0]).toMatch(/fetchpriority="high"/);
+  });
+});
